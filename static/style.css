@@ -1,0 +1,163 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #f4f6f8;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    padding: 30px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.description {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filters a {
+    padding: 8px 12px;
+    background-color: #e5e7eb;
+    color: #222;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.filters a:hover {
+    background-color: #ddd;
+}
+
+.application {
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.application p {
+    margin-bottom: 8px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.actions a {
+    padding: 8px 12px;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.actions button {
+    padding: 8px 12px;
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.actions a,
+.actions button {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.add-button {
+    padding: 8px 12px;
+    background-color: #0c9330;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.add-button:hover {
+    background-color: #087a26;
+}
+
+.actions a:hover {
+    background-color: #1d4ed8;
+}
+
+.actions button:hover {
+    background-color: #991b1b;
+}
+
+.form-container {
+    max-width: 800px;
+}
+
+.application-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 700px;
+    margin: 20px auto 0;
+}
+
+.application-form input,
+.application-form select,
+.application-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.application-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.save-button {
+    padding: 10px 14px;
+    background-color: #0c9330;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cancel-button {
+    padding: 10px 14px;
+    background-color: #e5e7eb;
+    color: #222;
+    text-decoration: none;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.save-button,
+.cancel-button {
+    align-self: center;
+    width: 280px;
+}

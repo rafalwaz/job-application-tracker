@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Śledzenie aplikacji o pracę</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="title">Śledzenie aplikacji o pracę</h1>
+        <p class="description">Śledź wszystkie swoje aplikacje o pracę w jednym miejscu.</p>
+        <a class="add-button" href="{{ url_for('add_application') }}">Dodaj aplikację</a>
+
+        <div class="filters">
+            <a href="{{ url_for('index') }}">Wszystkie</a>
+            <a href="{{ url_for('index', status='sent') }}">Wysłane</a>
+            <a href="{{ url_for('index', status='interview') }}">Rozmowa</a>
+            <a href="{{ url_for('index', status='rejected') }}">Odrzucona</a>
+            <a href="{{ url_for('index', status='offer') }}">Oferta</a>
+        </div>
+
+        <div class="applications">
+            <h2>Aplikacje</h2>
+            {% if applications %}
+            {% for application in applications %}
+            <div class="application">
+
+                <p><strong>Firma:</strong> {{ application.company }}</p>
+                <p><strong>Stanowisko:</strong> {{ application.position }}</p>
+                <p><strong>Link do ogłoszenia:</strong> {{ application.job_link }}</p>
+                <p><strong>Status:</strong> {{ application.status }}</p>
+                <p><strong>Data wysłania:</strong> {{ application.date }}</p>
+                <p><strong>Notatki:</strong> {{ application.notes }}</p>
+
+                <div class="actions">
+
+                    <a href="{{ url_for('edit_application', id=application.id) }}">Edytuj</a>
+
+                    <form class="delete-form" action="{{ url_for('delete_application', id=application.id) }}"
+                        method="post">
+                        <button type="submit">Usuń</button>
+                    </form>
+
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p>Brak aplikacji.</p>
+            {% endif %}
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

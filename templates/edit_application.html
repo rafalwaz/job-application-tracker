@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edytuj aplikację</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container form-container">
+        <h1>Edytuj aplikację</h1>
+        <form class="application-form" action="{{ url_for('edit_application', id=application.id) }}" method="POST">
+            <label for="company">Firma</label>
+            <input type="text" id="company" name="company" value="{{ application.company }}" required>
+            <label for="position">Stanowisko</label>
+            <input type="text" id="position" name="position" value="{{ application.position }}" required>
+            <label for="job_link">Link do ogłoszenia</label>
+            <input type="url" id="job_link" name="job_link" value="{{ application.job_link }}">
+
+            <label for="status">Status</label>
+
+            <select name="status" id="status">
+                <option value="sent" {% if application.status=='sent' %}selected{% endif %}>Wysłane</option>
+                <option value="interview" {% if application.status=='interview' %}selected{% endif %}>Rozmowa</option>
+                <option value="rejected" {% if application.status=='rejected' %}selected{% endif %}>Odrzucona</option>
+                <option value="offer" {% if application.status=='offer' %}selected{% endif %}>Oferta</option>
+            </select>
+
+            <label for="date">Data</label>
+            <input type="date" id="date" name="date" value="{{ application.date }}" required>
+            <label for="notes">Notatki</label>
+            <textarea id="notes" name="notes">{{ application.notes }}</textarea>
+            <button class="save-button" type="submit">Zapisz</button>
+            <a class="cancel-button" href="{{ url_for('index') }}">Anuluj</a>
+        </form>
+    </div>
+    <script src="{{ url_for ('static', filename='script.js') }}"></script>
+</body>
+
+</html>
